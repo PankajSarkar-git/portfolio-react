@@ -19,7 +19,7 @@
 
   span {
     display: inline-block;
-    color: #6366f1;
+    color: var(--primary, #6366f1);
     font-size: clamp(0.95rem, 1vw, 1.15rem);
     font-weight: 700;
     letter-spacing: 3px;
@@ -28,7 +28,7 @@
   }
 
   h2 {
-    color: #fff;
+    color: var(--text-primary, #fff);
     font-size: clamp(2.8rem, 6vw, 5rem);
     font-weight: 800;
     line-height: 1.1;
@@ -38,7 +38,7 @@
   p {
     max-width: 900px;
     margin: auto;
-    color: #b9b9c7;
+    color: var(--text-muted, #b9b9c7);
     font-size: clamp(1rem, 1vw + .4rem, 1.3rem);
     line-height: 2;
   }
@@ -49,7 +49,7 @@
   margin: clamp(80px, 10vw, 120px) 0 60px;
 
   span {
-    color: #6366f1;
+    color: var(--primary, #6366f1);
     font-size: 1rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -58,7 +58,7 @@
 
   h2 {
     margin-top: 18px;
-    color: white;
+    color: var(--text-primary, white);
     font-size: clamp(2.2rem, 5vw, 3.6rem);
     font-weight: 700;
   }
@@ -66,7 +66,7 @@
   p {
     max-width: 760px;
     margin: 20px auto 0;
-    color: #b8b8b8;
+    color: var(--text-muted, #b8b8b8);
     font-size: 1.1rem;
     line-height: 1.9;
   }
@@ -96,9 +96,9 @@
   overflow: hidden;
   border-radius: 30px;
 
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--card-bg, rgba(255, 255, 255, 0.05));
 
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
 
   box-shadow: 0 25px 70px rgba(0, 0, 0, .25);
 
@@ -117,7 +117,7 @@
 .content {
 
   h3 {
-    color: white;
+    color: var(--text-primary, white);
     font-size: clamp(2rem, 3vw, 3rem);
     margin-bottom: 24px;
     font-weight: 700;
@@ -125,7 +125,7 @@
   }
 
   p {
-    color: #c8c8d2;
+    color: var(--text-muted, #c8c8d2);
     font-size: clamp(1rem, .8vw + .6rem, 1.18rem);
     line-height: 2;
     margin-bottom: 45px;
@@ -151,9 +151,9 @@
 
   padding: 24px;
 
-  background: rgba(255,255,255,.05);
+  background: var(--card-bg, rgba(255,255,255,.05));
 
-  border: 1px solid rgba(255,255,255,.08);
+  border: 1px solid var(--border-subtle, rgba(255,255,255,.08));
 
   border-radius: 22px;
 
@@ -161,7 +161,7 @@
 
   svg {
 
-    color: #6366f1;
+    color: var(--primary, #6366f1);
     width: 30px;
     height: 30px;
     flex-shrink: 0;
@@ -169,26 +169,22 @@
   }
 
   h4 {
-    color: white;
+    color: var(--text-primary, white);
     font-size: 1.15rem;
     margin-bottom: 6px;
   }
 
   p {
     margin: 0;
-    color: #b5b5b5;
+    color: var(--text-muted, #b5b5b5);
     font-size: .95rem;
     line-height: 1.6;
   }
 
   &:hover {
-
-    transform: translateY(-8px);
-
-    border-color: rgba(99,102,241,.45);
-
-    box-shadow: 0 18px 45px rgba(99,102,241,.18);
-
+    transform: translateY(-4px);
+    border-color: var(--primary, #6366f1);
+    box-shadow: var(--shadow-md, 0 8px 24px rgba(0, 0, 0, 0.25));
   }
 }
 
@@ -215,9 +211,9 @@
 
     border-radius: 50%;
 
-    background: rgba(255,255,255,.05);
+    background: var(--card-bg, rgba(255,255,255,.05));
 
-    color: white;
+    color: var(--text-primary, white);
 
     transition: .35s;
 
@@ -228,7 +224,8 @@
 
     &:hover {
 
-      background: #6366f1;
+      background: var(--primary, #6366f1);
+      color: var(--primary-contrast, white);
 
       transform: translateY(-6px);
 
@@ -260,9 +257,9 @@
 
   border-radius: 14px;
 
-  background: linear-gradient(135deg,#6366f1,#4f46e5);
+  background: var(--primary-gradient, linear-gradient(135deg,#6366f1,#4f46e5));
 
-  color: white;
+  color: var(--primary-contrast, white);
 
   text-decoration: none;
 
@@ -273,13 +270,9 @@
   transition: .35s;
 
   &:hover {
-
-    transform: translateY(-5px);
-
-    box-shadow: 0 18px 40px rgba(79,70,229,.35);
-
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.2));
   }
-
 }
 
 /* =========================================
@@ -297,8 +290,8 @@
 }
 
 .techCard {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--card-bg, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
   backdrop-filter: blur(20px);
 
   border-radius: 24px;
@@ -315,9 +308,9 @@
   transition: all 0.35s ease;
 
   &:hover {
-    transform: translateY(-10px);
-    border-color: rgba(99, 102, 241, 0.45);
-    box-shadow: 0 20px 60px rgba(99, 102, 241, 0.18);
+    transform: translateY(-4px);
+    border-color: var(--primary, rgba(99, 102, 241, 0.45));
+    box-shadow: var(--shadow-md, 0 8px 24px rgba(0, 0, 0, 0.25));
   }
 
   svg {
@@ -331,7 +324,7 @@
 
   h3 {
     margin-top: 20px;
-    color: #fff;
+    color: var(--text-primary, #fff);
     font-size: 1.2rem;
     font-weight: 600;
   }

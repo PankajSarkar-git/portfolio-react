@@ -3,11 +3,16 @@ import { Outlet } from "react-router-dom";
 import { Helmet } from "react-helmet";
 
 import Navbar from "./component/Navbar";
+import ThemeSwitcher from "./component/ThemeSwitcher";
+import CustomCursor from "./component/CustomCursor";
+import { ThemeProvider, useTheme } from "./context/ThemeContext";
 
 const WEBSITE_URL = "https://pankaj-sarkar.vercel.app";
 const PROFILE_IMAGE = "https://avatars.githubusercontent.com/u/126690794?v=4";
 
-const App = () => {
+const AppContent = () => {
+  const { theme } = useTheme();
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -39,7 +44,7 @@ const App = () => {
 
         <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-        <meta name="theme-color" content="#4f46e5" />
+        <meta name="theme-color" content={theme.themeColor} />
 
         {/* Canonical */}
         <link rel="canonical" href={WEBSITE_URL} />
@@ -139,10 +144,22 @@ const App = () => {
         </script>
       </Helmet>
 
+      <CustomCursor />
+
       <Navbar />
 
       <Outlet />
+
+      <ThemeSwitcher variant="floating" />
     </div>
+  );
+};
+
+const App = () => {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
   );
 };
 

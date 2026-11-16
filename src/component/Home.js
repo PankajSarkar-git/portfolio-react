@@ -84,7 +84,7 @@ const Home = () => {
               Resume
             </a>
 
-            <Link href="/contact" className={styles.secondaryBtn}>
+            <Link to="/contact" className={styles.secondaryBtn}>
               Contact Me
               <ArrowRight size={18} />
             </Link>

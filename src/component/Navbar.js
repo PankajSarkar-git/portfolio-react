@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Menu, X, Download } from "lucide-react";
+import ThemeSwitcher from "./ThemeSwitcher";
 import "./componentStyle.css";
 import styles from "./Navbar.module.scss";
 
@@ -97,6 +98,8 @@ const Navbar = () => {
             </NavLink>
           ))}
 
+          
+
           <a
             href="https://drive.google.com/file/d/1-2nO_HFDJloUbB5dxOSniH23V5SQayOr/view?usp=sharing"
             className={styles.resumeBtn}
@@ -108,15 +111,18 @@ const Navbar = () => {
           </a>
         </nav>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile / Tablet Actions */}
 
-        <button
-          className={styles.menuButton}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation"
-        >
-          {menuOpen ? <X size={28} /> : <Menu size={28} />}
-        </button>
+        <div className={styles.rightActions}>
+
+          <button
+            className={styles.menuButton}
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle navigation"
+          >
+            {menuOpen ? <X size={28} /> : <Menu size={28} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Overlay */}

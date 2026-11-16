@@ -1,0 +1,58 @@
+.cursorContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 999999;
+  overflow: hidden;
+
+  /* Hide on touch devices (phones, tablets) */
+  @media (hover: none) and (pointer: coarse) {
+    display: none;
+  }
+}
+
+.cursorDot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--primary, #6366f1);
+  pointer-events: none;
+  z-index: 1000000;
+  opacity: 0;
+  will-change: transform, opacity;
+  transform: translate(-50%, -50%);
+  transition: background-color 0.25s ease;
+}
+
+.cursorRing {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--primary, #6366f1);
+  background-color: transparent;
+  pointer-events: none;
+  z-index: 999999;
+  opacity: 0;
+  will-change: transform, opacity, background-color, border-color;
+  transform: translate(-50%, -50%);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+/* Hover state on interactive elements */
+.hovered {
+  border-color: var(--primary, #6366f1);
+  background-color: var(--primary-light, rgba(99, 102, 241, 0.12));
+}
+
+.clicking {
+  border-width: 2px;
+}
