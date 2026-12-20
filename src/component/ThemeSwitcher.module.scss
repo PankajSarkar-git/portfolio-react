@@ -268,7 +268,7 @@
   display: flex;
   align-items: center;
   position: relative;
-  width: 30px;
+  width: 40px;
   height: 18px;
 }
 
@@ -283,12 +283,17 @@
 
 .swatchPrimary {
   left: 0;
-  z-index: 2;
+  z-index: 1;
 }
 
 .swatchSecondary {
   left: 11px;
-  z-index: 1;
+  z-index: 2;
+}
+
+.swatchAccent {
+  left: 22px;
+  z-index: 3;
 }
 
 .themeText {

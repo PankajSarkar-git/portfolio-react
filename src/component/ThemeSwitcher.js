@@ -71,7 +71,7 @@ const ThemeSwitcher = ({ className = "", variant = "navbar" }) => {
 
         <span
           className={styles.btnDot}
-          style={{ backgroundColor: theme.colors.primary }}
+          style={{ backgroundColor: theme.colors.accent || theme.colors.primary }}
         />
 
         <span
@@ -158,6 +158,12 @@ const ThemeSwitcher = ({ className = "", variant = "navbar" }) => {
                         className={`${styles.swatch} ${styles.swatchSecondary}`}
                         style={{ backgroundColor: t.colors.secondary }}
                       />
+                      {t.colors.accent && (
+                        <span
+                          className={`${styles.swatch} ${styles.swatchAccent}`}
+                          style={{ backgroundColor: t.colors.accent }}
+                        />
+                      )}
                     </div>
 
                     <div className={styles.themeText}>
