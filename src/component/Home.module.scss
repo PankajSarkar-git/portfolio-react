@@ -248,6 +248,11 @@
 
   animation: floatImage 5s ease-in-out infinite;
 
+  .mainIcon {
+    color: var(--primary, #4f46e5) !important;
+    stroke: var(--primary, #4f46e5);
+  }
+
   img {
     width: 100%;
     height: 100%;
@@ -256,6 +261,7 @@
 }
 
 @keyframes floatImage {
+
   0%,
   100% {
     transform: translateY(0);

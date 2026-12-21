@@ -130,7 +130,7 @@ const Home = () => {
         <div className={styles.imageSection}>
           <div className={styles.imageWrapper}>
             {/* <img src={profile} alt="Pankaj Sarkar" /> */}
-            <Code2Icon size={350}/>
+            <Code2Icon size={350} className={styles.mainIcon}/>
           </div>
         </div>
       </div>
